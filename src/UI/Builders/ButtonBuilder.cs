@@ -9,7 +9,7 @@ namespace LevelUpChoices.UI.Builders
 {
     public class ButtonBuilder
     {
-        public GameObject CreateAbsoluteButton(
+        public static GameObject CreateAbsoluteButton(
             Transform parent,
             string label,
             Vector2 anchorMin,

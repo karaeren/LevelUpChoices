@@ -10,7 +10,7 @@ namespace LevelUpChoices.UI.Components
 
         public void Initialize(UIElementBuilder elementBuilder)
         {
-            elementBuilder.AddHorizontalLayout(gameObject, new RectOffset(16, 16, 12, 16), 12, true, true, true, true);
+            UIElementBuilder.AddHorizontalLayout(gameObject, new RectOffset(16, 16, 12, 16), 12, true, true, true, true);
             gameObject.AddComponent<UnityEngine.UI.ContentSizeFitter>().verticalFit = UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize;
         }
 

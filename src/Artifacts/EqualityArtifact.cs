@@ -10,7 +10,7 @@ namespace LevelUpChoices.Artifacts
 {
     public class EqualityArtifact : IContentPackProvider
     {
-        public static ArtifactDef ArtifactDef;
+        public static ArtifactDef ArtifactDef { get; private set; }
 
         private static string _basePath;
 
@@ -22,9 +22,9 @@ namespace LevelUpChoices.Artifacts
         private static int _itemGrantsCount = 0;
         private static Inventory _monsterTeamInventory;
 
-        private static readonly List<ItemIndex> _tier1Items = new();
-        private static readonly List<ItemIndex> _tier2Items = new();
-        private static readonly List<ItemIndex> _tier3Items = new();
+        private static readonly List<ItemIndex> _tier1Items = [];
+        private static readonly List<ItemIndex> _tier2Items = [];
+        private static readonly List<ItemIndex> _tier3Items = [];
 
         public IEnumerator LoadStaticContentAsync(LoadStaticContentAsyncArgs args)
         {

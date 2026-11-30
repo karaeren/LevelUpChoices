@@ -221,7 +221,7 @@ namespace LevelUpChoices
             return last;
         }
 
-        private int GetTierValue(ItemTier tier)
+        private static int GetTierValue(ItemTier tier)
         {
             return tier switch
             {

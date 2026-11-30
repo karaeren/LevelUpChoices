@@ -75,7 +75,7 @@ namespace LevelUpChoices
             {
                 this.targetNetId = targetNetId;
                 this.pickupIndices = pickupIndices;
-                this.synergizedItems = synergizedItems ?? new List<ItemIndex>(new ItemIndex[pickupIndices.Count]);
+                this.synergizedItems = synergizedItems ?? [with(new ItemIndex[pickupIndices.Count])];
             }
 
             public void Serialize(NetworkWriter writer)

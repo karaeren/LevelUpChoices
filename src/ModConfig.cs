@@ -37,7 +37,7 @@ namespace LevelUpChoices
         public static ConfigEntry<bool> EnableMonsterLevelScaling { get; private set; }
         public static ConfigEntry<int> MaxLevel { get; private set; }
 
-        private static readonly HashSet<string> RunItemBlacklist = new(StringComparer.OrdinalIgnoreCase);
+        private static readonly HashSet<string> RunItemBlacklist = [with(StringComparer.OrdinalIgnoreCase)];
 
         internal static bool IsItemBlacklisted(string itemName) => RunItemBlacklist.Contains(itemName);
 

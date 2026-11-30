@@ -7,7 +7,7 @@ namespace LevelUpChoices.UI.Builders
 {
     public class UIElementBuilder
     {
-        public HGTextMeshProUGUI MakeLabel(
+        public static HGTextMeshProUGUI MakeLabel(
             Transform parent,
             string text,
             float fontSize,
@@ -32,7 +32,7 @@ namespace LevelUpChoices.UI.Builders
             return textComponent;
         }
 
-        public Image AddPanel(GameObject gameObject, Color color, Sprite slicedSprite = null)
+        public static Image AddPanel(GameObject gameObject, Color color, Sprite slicedSprite = null)
         {
             var image = gameObject.AddComponent<Image>();
             image.color = color;
@@ -45,7 +45,7 @@ namespace LevelUpChoices.UI.Builders
             return image;
         }
 
-        public LayoutElement MakeSpacer(Transform parent, string name, float minHeight, float preferredHeight, float flexibleHeight)
+        public static LayoutElement MakeSpacer(Transform parent, string name, float minHeight, float preferredHeight, float flexibleHeight)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
@@ -56,7 +56,7 @@ namespace LevelUpChoices.UI.Builders
             return le;
         }
 
-        public GameObject MakeUIObject(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot, Vector2 sizeDelta, Vector2 anchoredPosition)
+        public static GameObject MakeUIObject(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot, Vector2 sizeDelta, Vector2 anchoredPosition)
         {
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
@@ -69,7 +69,7 @@ namespace LevelUpChoices.UI.Builders
             return go;
         }
 
-        public VerticalLayoutGroup AddVerticalLayout(GameObject go, RectOffset padding, float spacing = 0f,
+        public static VerticalLayoutGroup AddVerticalLayout(GameObject go, RectOffset padding, float spacing = 0f,
             bool childControlHeight = false, bool childControlWidth = true,
             bool childForceExpandHeight = false, bool childForceExpandWidth = true)
         {
@@ -83,7 +83,7 @@ namespace LevelUpChoices.UI.Builders
             return layout;
         }
 
-        public HorizontalLayoutGroup AddHorizontalLayout(GameObject go, RectOffset padding, float spacing = 0f,
+        public static HorizontalLayoutGroup AddHorizontalLayout(GameObject go, RectOffset padding, float spacing = 0f,
             bool childControlHeight = true, bool childControlWidth = true,
             bool childForceExpandHeight = true, bool childForceExpandWidth = true)
         {

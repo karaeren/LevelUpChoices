@@ -45,7 +45,7 @@ namespace LevelUpChoices.UI.Builders
             var card = new GameObject($"Card_{slotIndex}");
             card.transform.SetParent(parent, false);
 
-            var cardImg = _elementBuilder.AddPanel(card, UIColors.CardBg, _assetService.PanelSprite);
+            var cardImg = UIElementBuilder.AddPanel(card, UIColors.CardBg, _assetService.PanelSprite);
 
             var cardBtn = card.AddComponent<Button>();
             cardBtn.targetGraphic = cardImg;
@@ -63,7 +63,7 @@ namespace LevelUpChoices.UI.Builders
             cardLe.preferredWidth = 0;
             cardLe.flexibleWidth = 1;
 
-            _elementBuilder.AddVerticalLayout(card, new RectOffset(6, 6, 8, 52), 4, false, true, false, true);
+            UIElementBuilder.AddVerticalLayout(card, new RectOffset(6, 6, 8, 52), 4, false, true, false, true);
 
             // Icon background
             var iconGo = new GameObject("Icon");
@@ -77,7 +77,7 @@ namespace LevelUpChoices.UI.Builders
             iconBg.color = UIColors.GetIconBackgroundColor(tierColor);
 
             // Icon sprite
-            var iconSprite = _elementBuilder.MakeUIObject("IconSprite", iconGo.transform,
+            var iconSprite = UIElementBuilder.MakeUIObject("IconSprite", iconGo.transform,
                 new Vector2(0.15f, 0.15f), new Vector2(0.85f, 0.85f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             var iconImg = iconSprite.AddComponent<Image>();
             iconImg.color = Color.white;
@@ -92,7 +92,7 @@ namespace LevelUpChoices.UI.Builders
             }
 
             // Name spacer
-            _elementBuilder.MakeSpacer(card.transform, "NameSpacer", 2f, 2f, 0f);
+            UIElementBuilder.MakeSpacer(card.transform, "NameSpacer", 2f, 2f, 0f);
 
             // Owned count lookup
             var localMaster = LocalUserManager.GetFirstLocalUser()?.cachedMaster;
@@ -134,14 +134,14 @@ namespace LevelUpChoices.UI.Builders
                 string description;
                 if (itemDef != null)
                 {
-                    description = Integrations.lookingGlassEnabled
+                    description = Integrations.LookingGlassEnabled
                         ? LookingGlassIntegration.GetItemDescription(itemDef, ownedCount, localMaster, true)
                         : null;
                     description ??= Language.GetString(itemDef.pickupToken);
                 }
                 else
                 {
-                    description = Integrations.lookingGlassEnabled
+                    description = Integrations.LookingGlassEnabled
                         ? LookingGlassIntegration.GetEquipmentDescription(equipmentDef, localMaster)
                         : Language.GetString(equipmentDef.descriptionToken);
                 }
@@ -158,10 +158,10 @@ namespace LevelUpChoices.UI.Builders
             }
 
             // Flex spacer
-            _elementBuilder.MakeSpacer(card.transform, "FlexSpacer", 1f, 1f, 1f);
+            UIElementBuilder.MakeSpacer(card.transform, "FlexSpacer", 1f, 1f, 1f);
 
             // BANISH button
-            _buttonBuilder.CreateAbsoluteButton(
+            ButtonBuilder.CreateAbsoluteButton(
                 card.transform,
                 "BANISH",
                 new Vector2(0f, 0f),
@@ -173,7 +173,7 @@ namespace LevelUpChoices.UI.Builders
                 () => onBanishClicked?.Invoke(slotIndex));
 
             // REROLL button
-            _buttonBuilder.CreateAbsoluteButton(
+            ButtonBuilder.CreateAbsoluteButton(
                 card.transform,
                 "REROLL",
                 new Vector2(0.5f, 0f),

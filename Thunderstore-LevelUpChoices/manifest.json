@@ -1,6 +1,6 @@
 {
 	"name": "LevelUpChoices",
-	"version_number": "1.2.0",
+	"version_number": "1.2.1",
 	"website_url": "https://github.com/karaeren/LevelUpChoices",
 	"description": "Pick an item when you level up, or an equipment if you're lucky. You can reroll or permanently banish choices. Fully configurable. LookingGlass recommended.",
 	"dependencies": [

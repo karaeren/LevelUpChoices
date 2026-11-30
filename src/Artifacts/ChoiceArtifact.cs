@@ -8,7 +8,7 @@ namespace LevelUpChoices.Artifacts
 {
     public class ChoiceArtifact : IContentPackProvider
     {
-        public static ArtifactDef ArtifactDef;
+        public static ArtifactDef ArtifactDef { get; private set; }
 
         private static string _basePath;
 

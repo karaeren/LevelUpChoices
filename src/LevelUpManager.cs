@@ -365,12 +365,12 @@ namespace LevelUpChoices
                     state.DropTable.Remove(previous.itemIndex);
 
                 float luck = GetPlayerLuck(netId);
-                var rolled = RollSingleSlot(itemRng, netId, state, excludedItems, luck);
-                if (rolled.RolledItem == ItemIndex.None)
+                var (RolledItem, SynergizedWith) = RollSingleSlot(itemRng, netId, state, excludedItems, luck);
+                if (RolledItem == ItemIndex.None)
                     return false;
 
-                replacement = PickupCatalog.FindPickupIndex(rolled.RolledItem);
-                synergy = rolled.SynergizedWith;
+                replacement = PickupCatalog.FindPickupIndex(RolledItem);
+                synergy = SynergizedWith;
             }
 
             state.CurrentOptions[slotIndex] = replacement;
@@ -469,9 +469,9 @@ namespace LevelUpChoices
             return chance >= 100f || rng.RangeFloat(0f, 100f) < chance;
         }
 
-        private static List<PickupIndex> GetEquipmentPool(PlayerState state, ICollection<PickupIndex> exclude = null)
+        private static List<PickupIndex> GetEquipmentPool(PlayerState state, List<PickupIndex> exclude = null)
         {
-            return Run.instance.availableEquipmentDropList
+            return [.. Run.instance.availableEquipmentDropList
                 .Where(pickup =>
                 {
                     var def = PickupCatalog.GetPickupDef(pickup);
@@ -479,8 +479,7 @@ namespace LevelUpChoices
                         && !state.BanishedEquipment.Contains(def.equipmentIndex)
                         && (exclude == null || !exclude.Contains(pickup));
                 })
-                .Distinct()
-                .ToList();
+                .Distinct()];
         }
 
         private void RollItemsForPlayer(NetworkInstanceId netId)
@@ -542,7 +541,7 @@ namespace LevelUpChoices
 
             if (Networking.IsLocalUser(netId))
             {
-                UpdateAvailableItems(state.CurrentOptions.ToList(), state.CurrentSynergies);
+                UpdateAvailableItems([.. state.CurrentOptions], state.CurrentSynergies);
             }
         }
 

@@ -11,7 +11,7 @@ namespace LevelUpChoices
 {
     public class DebugManager : MonoBehaviour
     {
-        private bool CheckDebugEnabled()
+        private static bool CheckDebugEnabled()
         {
             if (ModConfig.DebugPassword == null)
                 return false;
@@ -22,6 +22,7 @@ namespace LevelUpChoices
             return true;
         }
 
+#pragma warning disable CA1822 // Unity MonoBehaviour lifecycle method must be an instance method
         private void Update()
         {
             try
@@ -51,6 +52,7 @@ namespace LevelUpChoices
                 Log.Error(e);
             }
         }
+#pragma warning restore CA1822
 
         // Writes a comprehensive JSON diagnostic dump of every item and equipment in the game.
         private static void DumpAllItemsToJson()
@@ -137,7 +139,7 @@ namespace LevelUpChoices
                     sb.AppendLine($"      \"pickupToken\": \"{Esc(def.pickupToken)}\",");
                     sb.AppendLine($"      \"pickupDescription\": \"{Esc(SafeGetString(def.pickupToken))}\",");
                     sb.AppendLine($"      \"descriptionToken\": \"{Esc(def.descriptionToken)}\",");
-                    sb.AppendLine($"      \"fullDescription\": \"{Esc(SafeGetString(Integrations.lookingGlassEnabled ? LookingGlassIntegration.GetItemDescription(def, 0, null, false) : def.descriptionToken))}\",");
+                    sb.AppendLine($"      \"fullDescription\": \"{Esc(SafeGetString(Integrations.LookingGlassEnabled ? LookingGlassIntegration.GetItemDescription(def, 0, null, false) : def.descriptionToken))}\",");
                     sb.AppendLine($"      \"loreToken\": \"{Esc(def.loreToken)}\",");
 
                     // --- Tier info ---

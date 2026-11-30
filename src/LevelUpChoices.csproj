@@ -7,6 +7,9 @@
 		<EnableNETAnalyzers>true</EnableNETAnalyzers>
 		<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
 		<AnalysisLevel>latest</AnalysisLevel>
+		<Deterministic>true</Deterministic>
+		<EnableSourceLink>false</EnableSourceLink>
+		<PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
 	</PropertyGroup>
 
 	<ItemGroup>
