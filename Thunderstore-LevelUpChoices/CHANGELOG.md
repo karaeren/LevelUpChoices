@@ -1,3 +1,7 @@
+## 1.2.1
+
+- Fixed the Item Blacklist search bar in Risk of Options not letting you type when other UI overlays or mods are active, and focused the search box automatically when you open the menu.
+
 ## 1.2.0
 
 - Added equipment rounds. You get equipment choices on round 10 by default. After that, there's a 12% chance of seeing them again, with at least one item round in between. You can change the chance in the settings or hit **Choose Item Instead** to pick an item that round.

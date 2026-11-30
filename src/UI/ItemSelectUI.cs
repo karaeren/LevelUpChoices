@@ -18,7 +18,7 @@ namespace LevelUpChoices.UI
 {
     public class ItemSelectUI : MonoBehaviour
     {
-        public static ItemSelectUI Instance;
+        public static ItemSelectUI Instance { get; private set; }
 
         public bool IsVisible { get; private set; } = false;
 
@@ -74,7 +74,7 @@ namespace LevelUpChoices.UI
             pauseIntegration?.SetCanvas(canvasObject);
 
             // Backdrop
-            var backdropGo = elementBuilder.MakeUIObject("Backdrop", canvasObject.transform,
+            var backdropGo = UIElementBuilder.MakeUIObject("Backdrop", canvasObject.transform,
                 Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             var backdropImg = backdropGo.AddComponent<Image>();
             backdropImg.color = UIColors.Backdrop;
@@ -84,14 +84,14 @@ namespace LevelUpChoices.UI
             backdrop.Initialize(backdropGo);
 
             // Container
-            containerObject = elementBuilder.MakeUIObject("Container", canvasObject.transform,
+            containerObject = UIElementBuilder.MakeUIObject("Container", canvasObject.transform,
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 new Vector2(1560f, 0f), Vector2.zero);
             containerObject.AddComponent<CursorOpener>();
 
-            elementBuilder.AddPanel(containerObject, UIColors.DarkPanelBg, assetService.PanelSprite);
+            UIElementBuilder.AddPanel(containerObject, UIColors.DarkPanelBg, assetService.PanelSprite);
 
-            elementBuilder.AddVerticalLayout(containerObject, new RectOffset(0, 0, 0, 0), 0f, false, true, false, true);
+            UIElementBuilder.AddVerticalLayout(containerObject, new RectOffset(0, 0, 0, 0), 0f, false, true, false, true);
             containerObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             // Title bar
@@ -100,25 +100,25 @@ namespace LevelUpChoices.UI
             titleLabel = titleBarInner.GetComponentInChildren<HGTextMeshProUGUI>();
 
             // Token header overlay (Top-Left of TitleBar)
-            var headerGo = elementBuilder.MakeUIObject("TokenHeader", titleBarInner,
+            var headerGo = UIElementBuilder.MakeUIObject("TokenHeader", titleBarInner,
                 new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(12f, 0f));
-            elementBuilder.AddPanel(headerGo, new Color(0, 0, 0, 0.6f));
+            UIElementBuilder.AddPanel(headerGo, new Color(0, 0, 0, 0.6f));
 
-            var hLayout = elementBuilder.AddHorizontalLayout(headerGo, new RectOffset(16, 16, 6, 6), 24f, true, true, false, false);
+            var hLayout = UIElementBuilder.AddHorizontalLayout(headerGo, new RectOffset(16, 16, 6, 6), 24f, true, true, false, false);
             hLayout.childAlignment = TextAnchor.MiddleLeft;
             var headerCsf = headerGo.AddComponent<ContentSizeFitter>();
             headerCsf.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             headerCsf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-            var selectLabel = elementBuilder.MakeLabel(headerGo.transform, "SELECT", 18f,
+            var selectLabel = UIElementBuilder.MakeLabel(headerGo.transform, "SELECT", 18f,
                 UIColors.HeaderText, TextAlignmentOptions.Center, false);
             selectLabel.fontStyle = FontStyles.Bold;
 
-            var banishLabel = elementBuilder.MakeLabel(headerGo.transform, "BANISH", 18f,
+            var banishLabel = UIElementBuilder.MakeLabel(headerGo.transform, "BANISH", 18f,
                 UIColors.HeaderText, TextAlignmentOptions.Center, false);
             banishLabel.fontStyle = FontStyles.Bold;
 
-            var rerollLabel = elementBuilder.MakeLabel(headerGo.transform, "REROLL", 18f,
+            var rerollLabel = UIElementBuilder.MakeLabel(headerGo.transform, "REROLL", 18f,
                 UIColors.HeaderText, TextAlignmentOptions.Center, false);
             rerollLabel.fontStyle = FontStyles.Bold;
 
@@ -131,9 +131,9 @@ namespace LevelUpChoices.UI
             itemRow = itemRowGo.AddComponent<ItemRowComponent>();
             itemRow.Initialize(elementBuilder);
 
-            equipmentActions = elementBuilder.MakeUIObject("EquipmentActions", containerObject.transform,
+            equipmentActions = UIElementBuilder.MakeUIObject("EquipmentActions", containerObject.transform,
                 Vector2.zero, Vector2.zero, new Vector2(0.5f, 0.5f), new Vector2(0f, 56f), Vector2.zero);
-            new ButtonBuilder().CreateAbsoluteButton(equipmentActions.transform, "Choose Item Instead",
+            ButtonBuilder.CreateAbsoluteButton(equipmentActions.transform, "Choose Item Instead",
                 new Vector2(0.5f, 0f), new Vector2(0.5f, 1f), new Vector2(-122f, 12f), new Vector2(122f, 0f),
                 UIColors.RerollBg, UIColors.RerollAccent, OnChooseItemInsteadClicked);
             equipmentActions.SetActive(false);
@@ -141,13 +141,13 @@ namespace LevelUpChoices.UI
             containerObject.SetActive(false);
 
             // Notification panel
-            var notifPanel = elementBuilder.MakeUIObject("NotificationPanel", canvasObject.transform,
+            var notifPanel = UIElementBuilder.MakeUIObject("NotificationPanel", canvasObject.transform,
                 new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
                 new Vector2(280f, 68f), new Vector2(0f, 28f));
 
-            elementBuilder.AddPanel(notifPanel, UIColors.NotificationBg);
+            UIElementBuilder.AddPanel(notifPanel, UIColors.NotificationBg);
 
-            var notifInner = elementBuilder.MakeUIObject("NotifInner", notifPanel.transform,
+            var notifInner = UIElementBuilder.MakeUIObject("NotifInner", notifPanel.transform,
                 Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             var notifInnerRect = notifInner.GetComponent<RectTransform>();
             notifInnerRect.offsetMin = new Vector2(2f, 2f);
@@ -157,7 +157,7 @@ namespace LevelUpChoices.UI
             notifInnerImg.type = Image.Type.Sliced;
             notifInnerImg.color = UIColors.NotificationInner;
 
-            var notifAccent = elementBuilder.MakeUIObject("AccentBar", notifInner.transform,
+            var notifAccent = UIElementBuilder.MakeUIObject("AccentBar", notifInner.transform,
                 new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             var notifAccentRect = notifAccent.GetComponent<RectTransform>();
             notifAccentRect.offsetMin = new Vector2(0f, -3f);
@@ -165,7 +165,7 @@ namespace LevelUpChoices.UI
             var notifAccentImg = notifAccent.AddComponent<Image>();
             notifAccentImg.color = UIColors.GoldAccent;
 
-            var notifLabel = elementBuilder.MakeLabel(notifInner.transform, "LEVEL UP!\nPress F3", 18f,
+            var notifLabel = UIElementBuilder.MakeLabel(notifInner.transform, "LEVEL UP!\nPress F3", 18f,
                 Color.white, TextAlignmentOptions.Center, false);
             var ntRect = notifLabel.GetComponent<RectTransform>();
             ntRect.anchorMin = Vector2.zero;

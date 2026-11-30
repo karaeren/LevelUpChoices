@@ -8,14 +8,15 @@ namespace LevelUpChoices
 {
     public static class ItemSimilarityManager
     {
-        private static readonly HashSet<string> StopWords = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
+        private static readonly HashSet<string> StopWords =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             "the", "a", "an", "and", "or", "but", "in", "on", "at", "to", "for", "with", "by", "of", "from",
             "is", "are", "was", "were", "it", "this", "that", "these", "those", "you", "your", "we", "our",
             "he", "she", "they", "their", "has", "have", "had", "can", "could", "will", "would", "do", "does",
             "did", "not", "be", "been", "being", "as", "if", "when", "than", "then", "which", "who", "whom", "what",
             "per", "stack", "maximum", "chance"
-        };
+        ];
 
         public static Dictionary<ItemIndex, List<ItemIndex>> SimilarItemsMap { get; private set; } = [];
 
@@ -25,7 +26,7 @@ namespace LevelUpChoices
                 return word[..^3] + "y";
             if (word.EndsWith("es"))
                 return word[..^2];
-            if (word.EndsWith("s") && !word.EndsWith("ss"))
+            if (word.EndsWith('s') && !word.EndsWith("ss"))
                 return word[..^1];
             if (word.EndsWith("ing"))
                 return word[..^3];

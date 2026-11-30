@@ -8,6 +8,7 @@ namespace LevelUpChoices
 {
     public class InteractableSpawnHook : MonoBehaviour
     {
+#pragma warning disable CA1822 // Unity MonoBehaviour lifecycle methods must be instance methods
         private void Start()
         {
             On.RoR2.SceneDirector.PopulateScene += OnPopulateScene;
@@ -19,9 +20,11 @@ namespace LevelUpChoices
             On.RoR2.SceneDirector.PopulateScene -= OnPopulateScene;
             On.RoR2.DirectorCore.TrySpawnObject -= OnTrySpawnObject;
         }
+#pragma warning restore CA1822
 
-        private static readonly HashSet<string> BlacklistedSpawns = new(StringComparer.OrdinalIgnoreCase)
-        {
+        private static readonly HashSet<string> BlacklistedSpawns =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             // https://github.com/risk-of-thunder/R2API/blob/master/R2API.Director/DirectorAPIhelpers.cs
 
             // "iscscavbackpack", // rare Scavenger reward
@@ -79,15 +82,16 @@ namespace LevelUpChoices
             "iscQualityScrapper",
             "iscSpeedOnPickupBarrel",
             "iscChest2Stealthed"
-        };
+        ];
 
-        private static readonly HashSet<string> EquipmentSpawns = new(StringComparer.OrdinalIgnoreCase)
-        {
+        private static readonly HashSet<string> EquipmentSpawns =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
             // Replaced by equipment rounds when equipment choices are enabled; otherwise keep.
             "iscequipmentbarrel",
             "isctripleshopequipment",
             "iscQualityEquipmentBarrel"
-        };
+        ];
 
         private static bool ServerModEnabled => NetworkServer.active && ModConfig.IsModEnabled;
         private static bool RemovalEnabled => ServerModEnabled && ModConfig.EnableInteractableRemoval.Value;

@@ -50,7 +50,14 @@ Thanks to [max-arias/level-up-fixes](https://github.com/max-arias/level-up-fixes
 
 ## Changelog
 
-### 1.2.0
+### 1.2.1
+
+- Fixed the Item Blacklist search bar in Risk of Options not letting you type when other UI overlays or mods are active, and focused the search box automatically when you open the menu.
+
+<details>
+<summary>Previous versions</summary>
+
+## 1.2.0
 
 - Added equipment rounds. You get equipment choices on round 10 by default. After that, there's a 12% chance of seeing them again, with at least one item round in between. You can change the chance in the settings or hit **Choose Item Instead** to pick an item that round.
 - Added a searchable item blacklist in Risk of Options. The host can block items from the picker and the Artifact of Equality. Changes apply on the next run.
@@ -61,9 +68,6 @@ Thanks to [max-arias/level-up-fixes](https://github.com/max-arias/level-up-fixes
 - Rerolls and banishes now skip anything already on screen. If there's nothing left to roll, you keep your token.
 - F3 works while you're moving, and item icons no longer flash white between picks.
 - LookingGlass now shows more info on equipment cards.
-
-<details>
-<summary>Previous versions</summary>
 
 ## 1.1.5
 

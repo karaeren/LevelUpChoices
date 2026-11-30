@@ -11,7 +11,7 @@ namespace LevelUpChoices
     {
         public static event Action<uint> OnLevelUp;
 
-        private int MaxLevel => ModConfig.MaxLevelValue;
+        private static int MaxLevel => ModConfig.MaxLevelValue;
 
         private ulong[] customExperienceTable;
         private uint customNaturalLevelCap;
@@ -68,7 +68,7 @@ namespace LevelUpChoices
             OnSettingsChanged(null, null);
         }
 
-        private void CacheReflectionFields()
+        private static void CacheReflectionFields()
         {
             var tm = typeof(TeamManager);
             _teamExperienceField = tm.GetField("teamExperience", BindingFlags.NonPublic | BindingFlags.Instance);
@@ -202,7 +202,7 @@ namespace LevelUpChoices
             }
         }
 
-        private double CalculateOptimalMultiplier(uint maxLevel)
+        private static double CalculateOptimalMultiplier(uint maxLevel)
         {
             if (maxLevel < 2)
                 return 1.0;
@@ -372,8 +372,7 @@ namespace LevelUpChoices
                 exp = customHardExpCap;
 
             var expArr = (ulong[])_teamExperienceField?.GetValue(self);
-            if (expArr != null)
-                expArr[(int)teamIndex] = exp;
+            expArr?[(int)teamIndex] = exp;
 
             uint oldLvl = self.GetTeamLevel(teamIndex);
             uint newLvl = TeamManager_FindLevelForExperience(null, exp);
@@ -387,16 +386,13 @@ namespace LevelUpChoices
                 }
 
                 var levelsArr = (uint[])_teamLevelsField?.GetValue(self);
-                if (levelsArr != null)
-                    levelsArr[(int)teamIndex] = newLvl;
+                levelsArr?[(int)teamIndex] = newLvl;
 
                 var currExpArr = (ulong[])_teamCurrentExpField?.GetValue(self);
-                if (currExpArr != null)
-                    currExpArr[(int)teamIndex] = TeamManager_GetExperienceForLevel(null, newLvl);
+                currExpArr?[(int)teamIndex] = TeamManager_GetExperienceForLevel(null, newLvl);
 
                 var nextExpArr = (ulong[])_teamNextExpField?.GetValue(self);
-                if (nextExpArr != null)
-                    nextExpArr[(int)teamIndex] = TeamManager_GetExperienceForLevel(null, newLvl + 1);
+                nextExpArr?[(int)teamIndex] = TeamManager_GetExperienceForLevel(null, newLvl + 1);
 
                 if (oldLvl < newLvl)
                 {

@@ -13,8 +13,8 @@ namespace LevelUpChoices.UI.Components
             var container = new GameObject("TitleBarContainer");
             container.transform.SetParent(parent, false);
 
-            elementBuilder.AddPanel(container, UIColors.TitleBarBg);
-            elementBuilder.AddVerticalLayout(container, new RectOffset(0, 0, 0, 0), 0f, false, true, false, true);
+            UIElementBuilder.AddPanel(container, UIColors.TitleBarBg);
+            UIElementBuilder.AddVerticalLayout(container, new RectOffset(0, 0, 0, 0), 0f, false, true, false, true);
 
             var le = container.AddComponent<LayoutElement>();
             le.preferredHeight = 52;
@@ -29,7 +29,7 @@ namespace LevelUpChoices.UI.Components
             innerLe.preferredHeight = 52;
 
             // Gold line
-            var goldLine = elementBuilder.MakeUIObject("GoldLine", inner.transform,
+            var goldLine = UIElementBuilder.MakeUIObject("GoldLine", inner.transform,
                 new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             var goldLineRect = goldLine.GetComponent<RectTransform>();
             goldLineRect.offsetMax = new Vector2(0f, 2f);
@@ -37,7 +37,7 @@ namespace LevelUpChoices.UI.Components
             goldLineImg.color = UIColors.GoldAccent;
 
             // Title label
-            var titleTmp = elementBuilder.MakeLabel(inner.transform, "CHOOSE AN ITEM",
+            var titleTmp = UIElementBuilder.MakeLabel(inner.transform, "CHOOSE AN ITEM",
                 28f, UIColors.GoldAccent, TextAlignmentOptions.Center, false);
             titleTmp.fontStyle = FontStyles.Bold;
             var titleRect = titleTmp.GetComponent<RectTransform>();
